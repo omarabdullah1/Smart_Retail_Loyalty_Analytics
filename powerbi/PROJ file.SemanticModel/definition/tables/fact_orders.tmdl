@@ -1,0 +1,226 @@
+table fact_orders
+	lineageTag: 54287a17-7df3-48b9-a48e-8beb5da0ff95
+
+	measure 'High Risk Customer Count' = CALCULATE(DISTINCTCOUNT(fact[Customer_ID]), fact[risk_level] = "High Risk")
+		formatString: 0
+		lineageTag: e3a18e20-7b3f-4e59-86a3-76495b6cb1e8
+
+	measure 'Profit at Risk' = CALCULATE([Net Profit], fact[risk_level] = "High Risk" || fact[RFM_Segment] = "At-Risk")
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c5e4b789-2910-410a-8d77-62b8a4f9e1a2
+
+	measure 'Average Order Value (AOV)' = DIVIDE([Total Sales], DISTINCTCOUNT(fact_orders[Order_ID]), 0)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: f0b03d84-8200-41c5-9de1-83708ba6a668
+
+	measure 'Total Sales' = SUM(fact_orders[Sales])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: e2e84f92-1fa4-4e6d-bcbf-4ffe7cb0a6ce
+
+	measure 'Net Profit' = SUM(fact_orders[Net_Profit])
+		lineageTag: 17ef5154-8b51-43eb-9534-da6e37288f1e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Profit Margin %' = DIVIDE([Net Profit], [Total Sales], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1f2b3219-7a35-4e83-8e78-fec2701d693b
+
+	measure 'Loyalty Discount Cost' = SUM(fact_orders[Loyalty_Discount_Cost])
+		lineageTag: ed84128a-30e4-4b1a-956f-2dcb41345602
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Customers' = DISTINCTCOUNT(fact[Customer_ID])
+		formatString: 0
+		lineageTag: eef1970b-4801-4995-844b-1409ac753d1f
+
+	measure 'Retained Customers' = CALCULATE(DISTINCTCOUNT(fact[Customer_ID]), fact[Recency_Days] <= 180)
+		formatString: 0
+		lineageTag: 461e43e0-2812-4deb-a846-094ea37b3bd0
+
+	measure 'Customer Retention Rate %' = DIVIDE([Retained Customers], [Total Customers], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f71976bc-ab95-4d27-b62a-1723afaf70a8
+
+	measure 'Churn Watchlist Count' = CALCULATE(DISTINCTCOUNT(fact[Customer_ID]), fact[risk_level] = "High Risk" || fact[RFM_Segment] = "At-Risk")
+		formatString: 0
+		lineageTag: d4fa0b44-4a7c-4b33-97cd-5ca298d8fb1c
+
+	measure 'Repeat Sales' = CALCULATE([Total Sales], fact_orders[Order_Sequence] > 1)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: fbc6d78d-1f9e-4524-b842-8324dc4c3a91
+
+	measure 'Loyalty ROI %' = DIVIDE([Repeat Sales] - [Loyalty Discount Cost], [Loyalty Discount Cost], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2b67313b-7f13-4b95-a9c8-2e1a2f0a228f
+
+	column Row_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: df7a1d4b-38b9-4c50-8991-90db5fe71ee1
+		summarizeBy: count
+		sourceColumn: Row_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_ID
+		dataType: string
+		lineageTag: 84491699-eb24-45e8-9eb5-a284ae7fcc00
+		summarizeBy: none
+		sourceColumn: Order_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a9d0c175-c1f9-4351-b1d8-1e599150b4e2
+		summarizeBy: none
+		sourceColumn: Order_Date
+
+		variation Variation
+			isDefault
+			relationship: 40267d85-2521-41ef-a6b4-288e968edb6f
+			defaultHierarchy: LocalDateTable_e41bae72-48e7-46bf-ab53-c03fb776f9d5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ship_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5d34af47-c754-4d60-9e7a-8bbfb736029f
+		summarizeBy: none
+		sourceColumn: Ship_Date
+
+		variation Variation
+			isDefault
+			relationship: a9fda699-f9c0-420c-9739-9a65da3f1dd8
+			defaultHierarchy: LocalDateTable_62e1372f-d4e4-4315-a8b4-2d3f11e2804e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ship_Mode
+		dataType: string
+		lineageTag: ac4aabe4-0b5d-4e9a-b3b4-f1d0ab638104
+		summarizeBy: none
+		sourceColumn: Ship_Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_ID
+		dataType: string
+		lineageTag: 82ea4c77-3715-4938-b750-793892ac9872
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_ID
+		dataType: string
+		lineageTag: 6bb00637-4c45-4e00-a50b-09e1ca4f2305
+		summarizeBy: none
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Geography_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 36aa38e1-17d2-4915-9d61-3ef6c124cefa
+		summarizeBy: count
+		sourceColumn: Geography_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Sequence
+		dataType: int64
+		formatString: 0
+		lineageTag: c129a43a-1d4b-41e6-a11c-eacb853e647a
+		summarizeBy: sum
+		sourceColumn: Order_Sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		lineageTag: 33e230bf-5b1d-43cf-a756-91884e759238
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COGS
+		dataType: double
+		lineageTag: 010f5e65-9360-480f-bb9c-5b3b5d5df1a7
+		summarizeBy: sum
+		sourceColumn: COGS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Gross_Profit
+		dataType: double
+		lineageTag: 58b6815f-41b6-4114-a07b-3954d2e63885
+		summarizeBy: sum
+		sourceColumn: Gross_Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Loyalty_Points_Earned
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ed328cd-c9a9-449e-9f5d-c79976a2caa4
+		summarizeBy: sum
+		sourceColumn: Loyalty_Points_Earned
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loyalty_Points_Redeemed
+		dataType: int64
+		formatString: 0
+		lineageTag: 51fd9c66-0fcc-40ae-99ae-a53d4d6f0798
+		summarizeBy: sum
+		sourceColumn: Loyalty_Points_Redeemed
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loyalty_Discount_Cost
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 59a85a97-a20d-4b51-ab8e-f5309f89077a
+		summarizeBy: sum
+		sourceColumn: Loyalty_Discount_Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column Net_Profit
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c1804431-eb8f-4f63-8d55-23cc4ba96501
+		summarizeBy: sum
+		sourceColumn: Net_Profit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\WORKSPACE\Omar\Workspace\Smart_Retail_Loyalty_Analytics\data\processed\fact_orders.csv"),[Delimiter=",", Columns=16, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Row_ID", Int64.Type}, {"Order_ID", type text}, {"Order_Date", type date}, {"Ship_Date", type date}, {"Ship_Mode", type text}, {"Customer_ID", type text}, {"Product_ID", type text}, {"Geography_ID", Int64.Type}, {"Order_Sequence", Int64.Type}, {"Sales", type number}, {"COGS", type number}, {"Gross_Profit", type number}, {"Loyalty_Points_Earned", Int64.Type}, {"Loyalty_Points_Redeemed", Int64.Type}, {"Loyalty_Discount_Cost", type number}, {"Net_Profit", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

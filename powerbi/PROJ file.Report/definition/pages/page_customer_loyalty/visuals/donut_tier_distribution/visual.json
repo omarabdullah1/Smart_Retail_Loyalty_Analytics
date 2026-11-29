@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "donut_tier_distribution",
+  "position": {
+    "x": 1160,
+    "y": 630,
+    "z": 2,
+    "width": 740,
+    "height": 420,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact"
+                    }
+                  },
+                  "Property": "Loyalty_Tier"
+                }
+              },
+              "queryRef": "fact.Loyalty_Tier",
+              "nativeQueryRef": "Loyalty_Tier"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Total Customers"
+                }
+              },
+              "queryRef": "fact_orders.Total Customers",
+              "nativeQueryRef": "Total Customers"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Registered Customers by Loyalty Tier (Platinum, Gold, Silver, Bronze)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

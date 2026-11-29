@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "slicer_loyalty_tier",
+  "position": {
+    "x": 1160,
+    "y": 190,
+    "z": 3,
+    "width": 360,
+    "height": 80,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact"
+                    }
+                  },
+                  "Property": "Loyalty_Tier"
+                }
+              },
+              "queryRef": "fact.Loyalty_Tier",
+              "nativeQueryRef": "Loyalty_Tier"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filter Loyalty Tier'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "table_product_bundles",
+  "position": {
+    "x": 20,
+    "y": 630,
+    "z": 2,
+    "width": 1420,
+    "height": 420,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_bundles"
+                    }
+                  },
+                  "Property": "Bundle_Level"
+                }
+              },
+              "queryRef": "product_bundles.Bundle_Level",
+              "nativeQueryRef": "Bundle_Level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_bundles"
+                    }
+                  },
+                  "Property": "Antecedents"
+                }
+              },
+              "queryRef": "product_bundles.Antecedents",
+              "nativeQueryRef": "Antecedents"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_bundles"
+                    }
+                  },
+                  "Property": "Consequents"
+                }
+              },
+              "queryRef": "product_bundles.Consequents",
+              "nativeQueryRef": "Consequents"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_bundles"
+                    }
+                  },
+                  "Property": "Confidence"
+                }
+              },
+              "queryRef": "product_bundles.Confidence",
+              "nativeQueryRef": "Confidence"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_bundles"
+                    }
+                  },
+                  "Property": "Lift"
+                }
+              },
+              "queryRef": "product_bundles.Lift",
+              "nativeQueryRef": "Lift"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_bundles"
+                    }
+                  },
+                  "Property": "Strategy_Recommendation"
+                }
+              },
+              "queryRef": "product_bundles.Strategy_Recommendation",
+              "nativeQueryRef": "Strategy_Recommendation"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top Market Basket Bundles & Merchandising Cross-Sell Strategies'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

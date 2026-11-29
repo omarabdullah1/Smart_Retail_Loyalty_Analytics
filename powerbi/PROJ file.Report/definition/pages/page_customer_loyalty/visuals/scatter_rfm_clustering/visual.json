@@ -1,0 +1,125 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "scatter_rfm_clustering",
+  "position": {
+    "x": 20,
+    "y": 190,
+    "z": 2,
+    "width": 1120,
+    "height": 420,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact"
+                    }
+                  },
+                  "Property": "Customer_Name"
+                }
+              },
+              "queryRef": "fact.Customer_Name",
+              "nativeQueryRef": "Customer_Name"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact"
+                    }
+                  },
+                  "Property": "Recency_Days"
+                }
+              },
+              "queryRef": "fact.Recency_Days",
+              "nativeQueryRef": "Recency_Days"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact"
+                    }
+                  },
+                  "Property": "Order_Frequency"
+                }
+              },
+              "queryRef": "fact.Order_Frequency",
+              "nativeQueryRef": "Order_Frequency"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact"
+                    }
+                  },
+                  "Property": "Monetary_Total_Sales"
+                }
+              },
+              "queryRef": "fact.Monetary_Total_Sales",
+              "nativeQueryRef": "Monetary_Total_Sales"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact"
+                    }
+                  },
+                  "Property": "RFM_Segment"
+                }
+              },
+              "queryRef": "fact.RFM_Segment",
+              "nativeQueryRef": "RFM_Segment"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Customer RFM Behavioral Clusters (Recency vs. Order Frequency, Sized by Spend)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

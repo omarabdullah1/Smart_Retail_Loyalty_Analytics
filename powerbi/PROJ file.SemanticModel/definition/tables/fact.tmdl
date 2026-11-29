@@ -1,0 +1,258 @@
+table fact
+	lineageTag: 1f7ac356-9679-4552-9d7b-69ecc75be06c
+
+	column Customer_ID
+		dataType: string
+		lineageTag: 8d3b415e-2305-49b7-ad4d-361588ead379
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Name
+		dataType: string
+		lineageTag: 77109a05-513c-49cb-aa81-13b5cf36e740
+		summarizeBy: none
+		sourceColumn: Customer_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Demographic_Segment
+		dataType: string
+		lineageTag: b51d9cb5-0e12-41a3-92c8-5e4ae18e604b
+		summarizeBy: none
+		sourceColumn: Demographic_Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loyalty_Tier
+		dataType: string
+		lineageTag: de3af07c-2b95-4c31-bccb-29da6780e898
+		summarizeBy: none
+		sourceColumn: Loyalty_Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column RFM_Segment
+		dataType: string
+		lineageTag: 6f9f29ab-2616-4e0d-a354-9ef04b58e2ec
+		summarizeBy: none
+		sourceColumn: RFM_Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column RFM_Group
+		dataType: int64
+		formatString: 0
+		lineageTag: aceed1ab-43f3-464c-bf59-496b996ce31a
+		summarizeBy: sum
+		sourceColumn: RFM_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column RFM_Composite_Score
+		dataType: double
+		lineageTag: 16b20710-1165-49ea-9ea5-72fa8c45eb03
+		summarizeBy: sum
+		sourceColumn: RFM_Composite_Score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column R_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b90d44d-e82b-46c9-bae0-70acf30743c4
+		summarizeBy: sum
+		sourceColumn: R_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column F_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: df256241-475a-4b07-b179-422a9c0cd31c
+		summarizeBy: sum
+		sourceColumn: F_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column M_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 6acf2279-6a92-4f31-8a76-72bd73e54aa6
+		summarizeBy: sum
+		sourceColumn: M_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recency_Days
+		dataType: int64
+		formatString: 0
+		lineageTag: 77785aff-7a1b-4ec2-a3ba-77b55523eb9e
+		summarizeBy: sum
+		sourceColumn: Recency_Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Frequency
+		dataType: int64
+		formatString: 0
+		lineageTag: 13e866bd-5d71-4839-a93d-5043e3316a9e
+		summarizeBy: sum
+		sourceColumn: Order_Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monetary_Total_Sales
+		dataType: double
+		lineageTag: ae1f7527-35aa-4a19-86b3-78679c816410
+		summarizeBy: sum
+		sourceColumn: Monetary_Total_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Avg_Order_Value
+		dataType: double
+		lineageTag: f5da9c3f-8c6c-4a2b-9b99-ee2cf40fc738
+		summarizeBy: sum
+		sourceColumn: Avg_Order_Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Gross_Profit
+		dataType: double
+		lineageTag: 71d69147-cd35-4e4e-ae23-f6b3ce8de3d0
+		summarizeBy: sum
+		sourceColumn: Total_Gross_Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Loyalty_Discounts
+		dataType: double
+		lineageTag: b66e7c52-47fb-4490-bf65-7a47b1b6a3a8
+		summarizeBy: sum
+		sourceColumn: Total_Loyalty_Discounts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Net_Profit
+		dataType: double
+		lineageTag: 369e778f-1f00-49f8-90a6-2af2e708541c
+		summarizeBy: sum
+		sourceColumn: Total_Net_Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Gross_Margin_Pct
+		dataType: double
+		lineageTag: cdbe45ce-ba05-40ff-901a-7b8fa3b0aae9
+		summarizeBy: sum
+		sourceColumn: Gross_Margin_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Net_Margin_Pct
+		dataType: double
+		lineageTag: 8cc67a5e-35c8-4ee8-90b7-807e08bf8bf6
+		summarizeBy: sum
+		sourceColumn: Net_Margin_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column First_Order_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 86957126-b38e-4b7b-8796-3847601cc038
+		summarizeBy: none
+		sourceColumn: First_Order_Date
+
+		variation Variation
+			isDefault
+			relationship: 8d59ad8c-4e8c-467a-a8b1-9a56ba8d6a00
+			defaultHierarchy: LocalDateTable_d207fa06-f108-40e9-b074-4478b2b8172f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Last_Order_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f68f3cf7-8ddf-4898-90db-538ac4ae9868
+		summarizeBy: none
+		sourceColumn: Last_Order_Date
+
+		variation Variation
+			isDefault
+			relationship: 93b2c593-91e5-4a2a-9946-5c5e1971c9fe
+			defaultHierarchy: LocalDateTable_5e864fde-a7f3-47fc-8544-428f40d014f3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Current_Points_Balance
+		dataType: int64
+		formatString: 0
+		lineageTag: e2c7e839-50cd-4c1a-ab82-4c1237f03d11
+		summarizeBy: sum
+		sourceColumn: Current_Points_Balance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Status
+		dataType: string
+		lineageTag: 7d757dbe-0bb9-4846-b20a-347a30c8a966
+		summarizeBy: none
+		sourceColumn: Customer_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column churn_probability
+		dataType: double
+		lineageTag: 897d9ffa-db9f-4558-9bbf-1af60961d9a6
+		summarizeBy: sum
+		sourceColumn: churn_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column risk_level
+		dataType: string
+		lineageTag: c3321f61-6e75-45bf-b219-14d4585a8bc2
+		summarizeBy: none
+		sourceColumn: risk_level
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\WORKSPACE\Omar\Workspace\Smart_Retail_Loyalty_Analytics\data\processed\dim_customers_rfm.csv"),[Delimiter=",", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Customer_ID", type text}, {"Customer_Name", type text}, {"Demographic_Segment", type text}, {"Loyalty_Tier", type text}, {"RFM_Segment", type text}, {"RFM_Group", Int64.Type}, {"RFM_Composite_Score", type number}, {"R_Score", Int64.Type}, {"F_Score", Int64.Type}, {"M_Score", Int64.Type}, {"Recency_Days", Int64.Type}, {"Order_Frequency", Int64.Type}, {"Monetary_Total_Sales", type number}, {"Avg_Order_Value", type number}, {"Total_Gross_Profit", type number}, {"Total_Loyalty_Discounts", type number}, {"Total_Net_Profit", type number}, {"Gross_Margin_Pct", type number}, {"Net_Margin_Pct", type number}, {"First_Order_Date", type date}, {"Last_Order_Date", type date}, {"Current_Points_Balance", Int64.Type}, {"Customer_Status", type text}, {"churn_probability", type number}, {"risk_level", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

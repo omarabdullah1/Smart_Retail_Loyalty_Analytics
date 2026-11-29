@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "slicer_risk_level",
+  "position": {
+    "x": 1260,
+    "y": 530,
+    "z": 3,
+    "width": 640,
+    "height": 80,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact"
+                    }
+                  },
+                  "Property": "risk_level"
+                }
+              },
+              "queryRef": "fact.risk_level",
+              "nativeQueryRef": "risk_level"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filter Risk Level'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

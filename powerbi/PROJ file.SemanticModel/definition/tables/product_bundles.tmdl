@@ -1,0 +1,97 @@
+table product_bundles
+	lineageTag: 78c3dba6-88b3-427c-9ed9-54ad791f3a63
+
+	column Bundle_Level
+		dataType: string
+		lineageTag: 99af3454-e07f-4c8b-a5e2-bf0b868b6048
+		summarizeBy: none
+		sourceColumn: Bundle_Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Antecedents
+		dataType: string
+		lineageTag: d5d1f691-6e88-4aa1-8df0-46be62446ce7
+		summarizeBy: none
+		sourceColumn: Antecedents
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consequents
+		dataType: string
+		lineageTag: fd8cffaf-e05d-4b4e-8a18-ca7203eb4753
+		summarizeBy: none
+		sourceColumn: Consequents
+
+		annotation SummarizationSetBy = Automatic
+
+	column Support
+		dataType: double
+		lineageTag: 6e056d83-e1fb-4fa8-8722-941f99aa8390
+		summarizeBy: sum
+		sourceColumn: Support
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Confidence
+		dataType: double
+		lineageTag: 902d6f68-abe1-4176-bcc0-ed83bde1d68d
+		summarizeBy: sum
+		sourceColumn: Confidence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lift
+		dataType: double
+		lineageTag: ba64b76e-5234-4c89-8e40-25831ee48312
+		summarizeBy: sum
+		sourceColumn: Lift
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Leverage
+		dataType: double
+		lineageTag: 2598d0ed-a146-49e2-82a0-dcad90e4fc6e
+		summarizeBy: sum
+		sourceColumn: Leverage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Conviction
+		dataType: double
+		lineageTag: 9dcf3235-ff5e-419e-bbd4-fb3d5cbfc8b1
+		summarizeBy: sum
+		sourceColumn: Conviction
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Strategy_Recommendation
+		dataType: string
+		lineageTag: 4a4c53b2-3b20-4ea4-8a16-3f6112ab9308
+		summarizeBy: none
+		sourceColumn: Strategy_Recommendation
+
+		annotation SummarizationSetBy = Automatic
+
+	partition product_bundles = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\WORKSPACE\Omar\Workspace\Smart_Retail_Loyalty_Analytics\data\processed\product_bundles.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Bundle_Level", type text}, {"Antecedents", type text}, {"Consequents", type text}, {"Support", type number}, {"Confidence", type number}, {"Lift", type number}, {"Leverage", type number}, {"Conviction", type number}, {"Strategy_Recommendation", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

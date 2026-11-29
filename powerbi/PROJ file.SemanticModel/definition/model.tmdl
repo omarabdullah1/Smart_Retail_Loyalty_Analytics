@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fact_orders","fact","dim_products","product_bundles"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_orders
+ref table DateTableTemplate_51725a8a-9254-432b-ba35-338326f614f8
+ref table LocalDateTable_e41bae72-48e7-46bf-ab53-c03fb776f9d5
+ref table LocalDateTable_62e1372f-d4e4-4315-a8b4-2d3f11e2804e
+ref table fact
+ref table LocalDateTable_d207fa06-f108-40e9-b074-4478b2b8172f
+ref table LocalDateTable_5e864fde-a7f3-47fc-8544-428f40d014f3
+ref table dim_products
+ref table product_bundles
+
+ref cultureInfo en-US
+

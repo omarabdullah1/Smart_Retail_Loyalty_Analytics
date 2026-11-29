@@ -1,0 +1,11 @@
+# Core Data Manipulation & Numerical Computing
+pandas
+numpy
+
+# Machine Learning & Market Basket Analysis
+scikit-learn
+mlxtend
+
+# Database Connectivity & ORM
+sqlalchemy
+

@@ -1,0 +1,66 @@
+table dim_products
+	lineageTag: 8af39368-c37f-4aa2-b380-51b08f43d5a3
+
+	column Product_ID
+		dataType: string
+		lineageTag: 1b5b6fb7-4ae1-4cf4-81e1-f6db54d5c1fc
+		summarizeBy: none
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		lineageTag: b2ed9f18-391b-483f-b8da-2fe3c56aac34
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: b19f1e30-ab75-4cf1-99a8-284f381320ae
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub_Category
+		dataType: string
+		lineageTag: 421b7f7e-95df-4dce-98a5-a262dac456ec
+		summarizeBy: none
+		sourceColumn: Sub_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column COGS_Ratio
+		dataType: double
+		lineageTag: b3d83515-957b-4824-bcf6-6fe99a9a8dae
+		summarizeBy: none
+		sourceColumn: COGS_Ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Target_Margin_Pct
+		dataType: int64
+		formatString: 0
+		lineageTag: d7c95f57-1dc7-443a-8a28-87c3c8f9011d
+		summarizeBy: none
+		sourceColumn: Target_Margin_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\WORKSPACE\Omar\Workspace\Smart_Retail_Loyalty_Analytics\data\processed\dim_products.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Product_ID", type text}, {"Product_Name", type text}, {"Category", type text}, {"Sub_Category", type text}, {"COGS_Ratio", type number}, {"Target_Margin_Pct", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "card_churn_watchlist",
+  "position": {
+    "x": 20,
+    "y": 60,
+    "z": 1,
+    "width": 440,
+    "height": 110,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "Churn Watchlist Count"
+                }
+              },
+              "queryRef": "fact_orders.Churn Watchlist Count",
+              "nativeQueryRef": "Churn Watchlist Count"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

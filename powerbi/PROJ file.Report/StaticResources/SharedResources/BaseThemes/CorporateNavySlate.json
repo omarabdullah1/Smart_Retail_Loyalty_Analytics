@@ -1,0 +1,74 @@
+{
+  "name": "CorporateNavySlate",
+  "dataColors": [
+    "#1E3A8A",
+    "#0284C7",
+    "#059669",
+    "#D97706",
+    "#E11D48",
+    "#475569",
+    "#7C3AED",
+    "#0D9488",
+    "#2563EB",
+    "#64748B",
+    "#10B981",
+    "#F59E0B"
+  ],
+  "foreground": "#0F172A",
+  "foregroundNeutralSecondary": "#475569",
+  "foregroundNeutralTertiary": "#94A3B8",
+  "foregroundNeutralLight": "#E2E8F0",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F8FAFC",
+  "backgroundNeutral": "#F1F5F9",
+  "backgroundDark": "#E2E8F0",
+  "tableAccent": "#1E3A8A",
+  "shapeStroke": "#CBD5E1",
+  "disabledText": "#94A3B8",
+  "good": "#059669",
+  "neutral": "#D97706",
+  "bad": "#E11D48",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#F8FAFC"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#0F172A"
+              }
+            }
+          }
+        ],
+        "visualHeader": [
+          {
+            "foreground": {
+              "solid": {
+                "color": "#1E293B"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F8FAFC"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

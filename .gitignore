@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+venv/
+.venv/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# SQLite Database (reproducible via notebooks/01_etl_pipeline.py)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Environment & Local Secrets
+.env
+.env.*
+
+# Power BI temporary/cache files
+*.pbix.bak
+*.pbit.bak
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

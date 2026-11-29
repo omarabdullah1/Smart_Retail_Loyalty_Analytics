@@ -1,0 +1,28 @@
+relationship 40267d85-2521-41ef-a6b4-288e968edb6f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.Order_Date
+	toColumn: LocalDateTable_e41bae72-48e7-46bf-ab53-c03fb776f9d5.Date
+
+relationship a9fda699-f9c0-420c-9739-9a65da3f1dd8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.Ship_Date
+	toColumn: LocalDateTable_62e1372f-d4e4-4315-a8b4-2d3f11e2804e.Date
+
+relationship 8d59ad8c-4e8c-467a-a8b1-9a56ba8d6a00
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact.First_Order_Date
+	toColumn: LocalDateTable_d207fa06-f108-40e9-b074-4478b2b8172f.Date
+
+relationship 93b2c593-91e5-4a2a-9946-5c5e1971c9fe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact.Last_Order_Date
+	toColumn: LocalDateTable_5e864fde-a7f3-47fc-8544-428f40d014f3.Date
+
+relationship AutoDetected_fb4b7c5b-1650-4928-b247-9cda60d6c672
+	fromColumn: fact_orders.Customer_ID
+	toColumn: fact.Customer_ID
+
+relationship AutoDetected_394413c7-c7eb-4e0f-8765-4514698920cf
+	fromColumn: fact_orders.Product_ID
+	toColumn: dim_products.Product_ID
+
