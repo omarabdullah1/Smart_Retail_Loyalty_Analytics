@@ -9,3 +9,6 @@ mlxtend
 # Database Connectivity & ORM
 sqlalchemy
 
+# Automated Testing & QA
+pytest
+

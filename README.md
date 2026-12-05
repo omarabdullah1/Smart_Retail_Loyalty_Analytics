@@ -1,5 +1,7 @@
 # Smart Retail Loyalty & Profit Retention Analytics System
 
+> **Digital Egypt Pioneers Initiative (DEPI)** — **Track:** `Professional Data Analytics` | **Project Owner & Lead:** Malak Aly | **Lecturer:** Waleed
+
 An end-to-end analytics engineering, predictive machine learning, and decision-support system designed to protect retail profit margins, maximize customer lifetime value (CLV), prevent high-value customer churn, and optimize cross-sell product bundles.
 
 ---
@@ -74,12 +76,28 @@ Smart_Retail_Loyalty_Analytics/
 │   ├── PROJ file.Report/                   # PBIR Report layout, visual definitions & theme
 │   └── PROJ file.SemanticModel/            # Tabular semantic model & measure definitions
 ├── docs/
-│   ├── architecture.md                     # Technical architecture & full Mermaid Star Schema ERD
-│   ├── data_profile.md                     # Deep dataset inspection & date formatting analysis
-│   └── bi_measures_guide.md                # Power BI DAX & Tableau measures guide (3-page dashboard)
-├── .gitignore                              # Environment, database, and payload exclusions
-├── requirements.txt                        # Core analytics dependencies
-└── README.md                               # Project documentation
+│   ├── 01_project_planning_and_management.md # DEPI Proposal, Gantt Timeline, Roles, Risks & KPIs
+│   ├── 02_literature_review_and_evaluation.md# Benchmarks, Lecturer Review Template & Roadmap
+│   ├── 03_requirements_gathering.md          # Stakeholders, User Stories, Functional & Non-Functional Reqs
+│   ├── 04_system_analysis_and_design.md      # Use Case, DFD (L0/L1), Sequence, Activity, State, Class & Wireframes
+│   ├── 05_testing_and_qa.md                  # Test Plan, 8 Test Cases, Pytest Log & Bug Reports
+│   ├── 06_user_manual.md                     # Step-by-step Operator & Power BI User Guide
+│   ├── architecture.md                       # Technical architecture & full Mermaid Star Schema ERD
+│   ├── data_profile.md                       # Deep dataset inspection & date formatting analysis
+│   ├── bi_measures_guide.md                  # Power BI DAX & Tableau measures guide (3-page dashboard)
+│   └── Smart_Retail_Loyalty_Analytics_Full_Documentation.pdf # Unified DEPI Documentation PDF
+├── tests/
+│   └── test_pipeline_and_warehouse.py        # Automated pytest verification suite (8 checks)
+├── presentation/
+│   ├── Smart_Retail_Loyalty_Analytics_Presentation.pptx      # 10-Slide Executive Deck
+│   └── Smart_Retail_Loyalty_Analytics_Presentation.pdf       # PDF Export of Executive Deck
+├── infographic/
+│   ├── Smart_Retail_Loyalty_Analytics_Infographic.png        # Official 16:9 (2560x1440) DEPI Roadmap
+│   ├── Smart_Retail_Loyalty_Analytics_Infographic.pdf        # Single-Slide PDF Export
+│   └── Smart_Retail_Loyalty_Analytics_Infographic.html       # Source Layout Template
+├── .gitignore                                # Environment, database, and payload exclusions
+├── requirements.txt                          # Core analytics & QA dependencies
+└── README.md                                 # Project documentation
 ```
 
 ---
@@ -179,10 +197,22 @@ SELECT * FROM vw_profitability_by_day_of_week ORDER BY Day_Index;
 
 ---
 
-## Technical Documentation Index
+## Technical Documentation & DEPI Deliverables Index
 
-- Detailed Star Schema ERD & Architecture: [docs/architecture.md](docs/architecture.md)
-- Power BI DAX & Tableau Calculation Manual: [docs/bi_measures_guide.md](docs/bi_measures_guide.md)
-- Source Data Inspection & Date Profiling: [docs/data_profile.md](docs/data_profile.md)
-- Star Schema SQL DDL: [sql/schema.sql](sql/schema.sql)
-- Production KPI Views: [sql/kpi_queries.sql](sql/kpi_queries.sql)
+- **Unified Full Documentation (PDF):** [docs/Smart_Retail_Loyalty_Analytics_Full_Documentation.pdf](docs/Smart_Retail_Loyalty_Analytics_Full_Documentation.pdf)
+- **Executive Presentation (PPTX & PDF):** [presentation/Smart_Retail_Loyalty_Analytics_Presentation.pptx](presentation/Smart_Retail_Loyalty_Analytics_Presentation.pptx) | [PDF](presentation/Smart_Retail_Loyalty_Analytics_Presentation.pdf)
+- **DEPI 16:9 Roadmap Infographic (2560×1440):** [infographic/Smart_Retail_Loyalty_Analytics_Infographic.png](infographic/Smart_Retail_Loyalty_Analytics_Infographic.png) | [PDF](infographic/Smart_Retail_Loyalty_Analytics_Infographic.pdf)
+- **DEPI Documentation Chapters:**
+  - [01. Project Planning & Management (Proposal, Gantt, Risks, KPIs)](docs/01_project_planning_and_management.md)
+  - [02. Literature Review & Lecturer Evaluation Template](docs/02_literature_review_and_evaluation.md)
+  - [03. Requirements Gathering (Stakeholders, User Stories, FR/NFR)](docs/03_requirements_gathering.md)
+  - [04. System Analysis & Design (UML, DFD L0/L1, Wireframes, Deployment)](docs/04_system_analysis_and_design.md)
+  - [05. Testing & Quality Assurance (Test Cases, Pytest Log, Bug Reports)](docs/05_testing_and_qa.md)
+  - [06. User & Operator Manual](docs/06_user_manual.md)
+- **Technical Specs & SQL:**
+  - Detailed Star Schema ERD & Architecture: [docs/architecture.md](docs/architecture.md)
+  - Power BI DAX & Tableau Calculation Manual: [docs/bi_measures_guide.md](docs/bi_measures_guide.md)
+  - Source Data Inspection & Date Profiling: [docs/data_profile.md](docs/data_profile.md)
+  - Star Schema SQL DDL: [sql/schema.sql](sql/schema.sql)
+  - Production KPI Views: [sql/kpi_queries.sql](sql/kpi_queries.sql)
+  - Automated QA Suite: [tests/test_pipeline_and_warehouse.py](tests/test_pipeline_and_warehouse.py) (`pytest -v`)

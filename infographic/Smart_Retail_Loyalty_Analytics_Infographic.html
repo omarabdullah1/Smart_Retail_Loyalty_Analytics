@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=2560, initial-scale=1.0" />
+<title>DEPI Infographic — Smart Retail Loyalty & Profit Retention Analytics System</title>
+<style>
+  @page {
+    size: 2560px 1440px;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 2560px;
+    height: 1440px;
+    overflow: hidden;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Arial, sans-serif;
+    background: #F4F7FB;
+    color: #0F172A;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .canvas {
+    position: relative;
+    width: 2560px;
+    height: 1440px;
+    padding: 36px 48px 34px 48px;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(79, 70, 229, 0.08) 0%, transparent 38%),
+      radial-gradient(circle at 88% 12%, rgba(8, 145, 178, 0.09) 0%, transparent 40%),
+      radial-gradient(circle at 55% 95%, rgba(5, 150, 105, 0.07) 0%, transparent 42%),
+      linear-gradient(135deg, #F8FAFC 0%, #EFF4FA 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+  }
+
+  /* Subtle engineering grid overlay */
+  .canvas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(30, 58, 138, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 58, 138, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+  }
+
+  /* HEADER BAR (~12% height) */
+  .header {
+    position: relative;
+    z-index: 2;
+    height: 162px;
+    display: grid;
+    grid-template-columns: 520px 1fr 680px;
+    gap: 28px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(203, 213, 225, 0.85);
+    border-radius: 22px;
+    padding: 18px 30px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  }
+
+  .depi-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-right: 2px solid #E2E8F0;
+    padding-right: 24px;
+    height: 115px; /* ~8% of 1440px slide height */
+  }
+  .depi-mark {
+    width: 96px;
+    height: 96px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #1E3A8A 0%, #4F46E5 55%, #0891B2 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(30, 58, 138, 0.28);
+    flex-shrink: 0;
+  }
+  .depi-mark span.acronym {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    line-height: 1;
+  }
+  .depi-mark span.sub {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+  .depi-text .init {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1E3A8A;
+    letter-spacing: 0.3px;
+  }
+  .depi-text .track-lbl {
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .depi-text .track-val {
+    font-size: 21px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-top: 2px;
+  }
+
+  .title-block h1 {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.12;
+    background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 60%, #4F46E5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .title-block p {
+    font-size: 18px;
+    font-weight: 500;
+    color: #334155;
+    margin-top: 8px;
+    line-height: 1.3;
+  }
+  .owner-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1E3A8A;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 4px 14px;
+    border-radius: 999px;
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .kpi-pill {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 12px 14px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+  .kpi-pill .kv {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .kpi-pill .kl {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .c-blue { color: #1E3A8A; }
+  .c-green { color: #059669; }
+  .c-purple { color: #5B21B6; }
+  .c-cyan { color: #0891B2; }
+  .c-orange { color: #EA580C; }
+
+  /* MAIN HORIZONTAL ROADMAP (LEFT -> RIGHT) */
+  .roadmap {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 440px 52px 620px 52px 690px 52px 1fr;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+  }
+
+  .connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .connector svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid #DDE5F0;
+    border-radius: 22px;
+    padding: 22px 24px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.055);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card.grow {
+    flex: 1;
+  }
+  .card-top-bar {
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 5px;
+    border-radius: 0 0 6px 6px;
+  }
+  .bar-orange { background: linear-gradient(90deg, #EA580C, #F59E0B); }
+  .bar-blue { background: linear-gradient(90deg, #1E3A8A, #3B82F6); }
+  .bar-cyan { background: linear-gradient(90deg, #0891B2, #06B6D4); }
+  .bar-purple { background: linear-gradient(90deg, #5B21B6, #6366F1); }
+  .bar-green { background: linear-gradient(90deg, #059669, #10B981); }
+
+  .card-hdr {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .bg-orange-soft { background: #FFF7ED; color: #EA580C; border: 1px solid #FED7AA; }
+  .bg-blue-soft { background: #EFF6FF; color: #1E3A8A; border: 1px solid #BFDBFE; }
+  .bg-cyan-soft { background: #ECFEFF; color: #0891B2; border: 1px solid #A5F3FC; }
+  .bg-purple-soft { background: #F5F3FF; color: #5B21B6; border: 1px solid #DDD6FE; }
+  .bg-green-soft { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+
+  .card-title {
+    font-size: 23px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.2px;
+  }
+  .card-sub {
+    font-size: 14px;
+    font-weight: 700;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+  }
+
+  ul.kw-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 4px;
+  }
+  ul.kw-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1E293B;
+    line-height: 1.32;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .dot-orange { background: #EA580C; }
+  .dot-blue { background: #1E3A8A; }
+  .dot-cyan { background: #0891B2; }
+  .dot-purple { background: #5B21B6; }
+  .dot-green { background: #059669; }
+
+  .kw-strong {
+    font-weight: 800;
+    color: #0F172A;
+  }
+
+  /* SYSTEM ARCHITECTURE PIPELINE FLOW */
+  .arch-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    justify-content: space-evenly;
+  }
+  .arch-node {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border: 1.5px solid #CBD5E1;
+    border-left: 7px solid #0891B2;
+    border-radius: 16px;
+    padding: 20px 18px;
+  }
+  .arch-node.n-blue { border-left-color: #1E3A8A; }
+  .arch-node.n-purple { border-left-color: #5B21B6; }
+  .arch-node.n-cyan { border-left-color: #0891B2; }
+  .arch-node.n-green { border-left-color: #059669; }
+
+  .arch-node .an-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+  .arch-node .an-meta {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 4px;
+  }
+  .arch-tag {
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #E0F2FE;
+    color: #0369A1;
+    white-space: nowrap;
+  }
+  .arch-arrow {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: #0891B2;
+    line-height: 0.9;
+  }
+
+  /* AI & ANALYTICS MODULES */
+  .ai-grid {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    flex: 1;
+    gap: 12px;
+  }
+  .ai-module {
+    background: linear-gradient(135deg, #F5F3FF 0%, #FFFFFF 100%);
+    border: 1.5px solid #DDD6FE;
+    border-radius: 16px;
+    padding: 18px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .ai-module h4 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #4C1D95;
+  }
+  .ai-module p {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 2px;
+  }
+  .ai-metric {
+    font-size: 20px;
+    font-weight: 900;
+    color: #5B21B6;
+    background: #FFFFFF;
+    border: 1.5px solid #C4B5FD;
+    border-radius: 12px;
+    padding: 8px 14px;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  /* TECH STACK BADGES */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .badge {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 12px;
+    background: #EFF6FF;
+    color: #1E3A8A;
+    border: 1.5px solid #BFDBFE;
+  }
+  .badge.b-purple { background: #F5F3FF; color: #5B21B6; border-color: #DDD6FE; }
+  .badge.b-cyan { background: #ECFEFF; color: #0E7490; border-color: #A5F3FC; }
+  .badge.b-green { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+
+  /* COMPACT TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    padding-left: 22px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    background: linear-gradient(180deg, #1E3A8A, #0891B2, #059669);
+    border-radius: 3px;
+  }
+  .tl-item {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -21px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #0891B2;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 0 0 2px #0891B2;
+  }
+  .tl-phase {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+  .tl-desc {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #475569;
+  }
+  .tl-date {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1E3A8A;
+    background: #DBEAFE;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* BOTTOM PROJECT OUTCOMES STRIP */
+  .outcomes-bar {
+    position: relative;
+    z-index: 2;
+    height: 118px;
+    background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 55%, #065F46 100%);
+    border-radius: 20px;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    color: #FFFFFF;
+  }
+  .out-label {
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid rgba(255, 255, 255, 0.22);
+    padding-right: 28px;
+  }
+  .out-label span.small {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #6EE7B7;
+  }
+  .out-label span.big {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+  .out-items {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    justify-content: space-around;
+    padding-left: 16px;
+  }
+  .out-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .chk {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #10B981;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- HEADER: STEP 0 DEPI MANDATORY BRANDING + PROJECT TITLE + BASELINE KPIs -->
+  <header class="header">
+    <div class="depi-brand">
+      <div class="depi-mark">
+        <span class="acronym">DEPI</span>
+        <span class="sub">EGYPT</span>
+      </div>
+      <div class="depi-text">
+        <div class="init">Digital Egypt Pioneers Initiative</div>
+        <div class="track-lbl">Track</div>
+        <div class="track-val">Professional Data Analytics</div>
+      </div>
+    </div>
+
+    <div class="title-block">
+      <h1>Smart Retail Loyalty &amp; Profit Retention Analytics</h1>
+      <p>End-to-end Star Schema DW, loyalty ledger, RFM, Churn ML &amp; Apriori BI protecting margins.</p>
+      <div class="owner-pill">
+        <span>Project Lead: Malak Aly</span>
+        <span>•</span>
+        <span>Lecturer: Waleed</span>
+        <span>•</span>
+        <span>9,800 POS Records (2015–2018)</span>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-pill">
+        <div class="kv c-blue">$2.26M</div>
+        <div class="kl">Gross Sales</div>
+      </div>
+      <div class="kpi-pill">
+        <div class="kv c-green">$844.9K</div>
+        <div class="kl">Net Profit · 37.4%</div>
+      </div>
+      <div class="kpi-pill">
+        <div class="kv c-purple">39.99x</div>
+        <div class="kl">Loyalty ROI</div>
+      </div>
+      <div class="kpi-pill">
+        <div class="kv c-cyan">68.35%</div>
+        <div class="kl">Retention Rate</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HORIZONTAL ROADMAP (LEFT -> RIGHT) -->
+  <main class="roadmap">
+
+    <!-- COLUMN 1: BUSINESS PROBLEM + PROPOSED SOLUTION -->
+    <div class="col">
+      <div class="card grow">
+        <div class="card-top-bar bar-orange"></div>
+        <div class="card-hdr">
+          <div class="icon-box bg-orange-soft">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <div class="card-sub">01 · Challenge</div>
+            <div class="card-title">Business Problem</div>
+          </div>
+        </div>
+        <ul class="kw-list">
+          <li><span class="dot dot-orange"></span><span><span class="kw-strong">Margin Blindness:</span> Unmeasured COGS &amp; loyalty voucher erosion</span></li>
+          <li><span class="dot dot-orange"></span><span><span class="kw-strong">Silent Churn:</span> No early warning before 365-day customer lapse</span></li>
+          <li><span class="dot dot-orange"></span><span><span class="kw-strong">Data Defects:</span> 5,841 DD/MM/YYYY date failures, 11 null ZIPs, 33 SKU drifts</span></li>
+          <li><span class="dot dot-orange"></span><span><span class="kw-strong">Static Offers:</span> Missed cross-sell across 2,423 multi-item baskets</span></li>
+        </ul>
+      </div>
+
+      <div class="card grow">
+        <div class="card-top-bar bar-blue"></div>
+        <div class="card-hdr">
+          <div class="icon-box bg-blue-soft">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="card-sub">02 · Strategy</div>
+            <div class="card-title">Proposed Solution</div>
+          </div>
+        </div>
+        <ul class="kw-list">
+          <li><span class="dot dot-blue"></span><span><span class="kw-strong">Star Schema DW:</span> 5 conformed tables + 9 B-Tree indexes</span></li>
+          <li><span class="dot dot-blue"></span><span><span class="kw-strong">Double-Entry Ledger:</span> Capped points earn/redeem (20% / $25 max)</span></li>
+          <li><span class="dot dot-blue"></span><span><span class="kw-strong">Predictive Retention:</span> RFM cohorts + leakage-free Churn ML</span></li>
+          <li><span class="dot dot-blue"></span><span><span class="kw-strong">Executive BI:</span> 3-page Power BI Command Center</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="connector">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg>
+    </div>
+
+    <!-- COLUMN 2: SYSTEM ARCHITECTURE & DATA FLOW -->
+    <div class="col">
+      <div class="card grow">
+        <div class="card-top-bar bar-cyan"></div>
+        <div class="card-hdr">
+          <div class="icon-box bg-cyan-soft">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <div>
+            <div class="card-sub">03 · Data &amp; Architecture</div>
+            <div class="card-title">System Architecture</div>
+          </div>
+        </div>
+
+        <div class="arch-stack">
+          <div class="arch-node n-blue">
+            <div>
+              <div class="an-title">1. Ingestion &amp; Cleansing (01_etl_pipeline.py)</div>
+              <div class="an-meta">superstore_sales.csv → dayfirst dates, ZIP 05401, SKU mode</div>
+            </div>
+            <span class="arch-tag">9,800 Rows</span>
+          </div>
+          <div class="arch-arrow">↓</div>
+
+          <div class="arch-node n-purple">
+            <div>
+              <div class="an-title">2. SQLite 3.x Star Schema DW (schema.sql)</div>
+              <div class="an-meta">Dim_Customers, Dim_Products, Dim_Geography, Fact_Orders, Loyalty Ledger</div>
+            </div>
+            <span class="arch-tag">5 Tables</span>
+          </div>
+          <div class="arch-arrow">↓</div>
+
+          <div class="arch-node n-cyan">
+            <div>
+              <div class="an-title">3. SQL Views &amp; Python ML (02 &amp; 03 Scripts)</div>
+              <div class="an-meta">4 KPI Views • RFM Quintiles • Random Forest • Apriori MBA</div>
+            </div>
+            <span class="arch-tag">4 SQL Views</span>
+          </div>
+          <div class="arch-arrow">↓</div>
+
+          <div class="arch-node n-green">
+            <div>
+              <div class="an-title">4. Processed Exports &amp; Power BI Serving</div>
+              <div class="an-meta">7 CSVs → Semantic Model (.pbix / .pbip) → 3-Page Command Center</div>
+            </div>
+            <span class="arch-tag">3 BI Pages</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#5B21B6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg>
+    </div>
+
+    <!-- COLUMN 3: AI & ANALYTICS COMPONENTS + TECH STACK -->
+    <div class="col">
+      <div class="card grow">
+        <div class="card-top-bar bar-purple"></div>
+        <div class="card-hdr">
+          <div class="icon-box bg-purple-soft">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v2a3 3 0 0 1-1 2.24V17a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-2.76A3 3 0 0 1 5 12v-2a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+          </div>
+          <div>
+            <div class="card-sub">04 · Intelligence Layer</div>
+            <div class="card-title">AI / ML &amp; Analytical Modules</div>
+          </div>
+        </div>
+
+        <div class="ai-grid">
+          <div class="ai-module">
+            <div>
+              <h4>Customer Segmentation (RFM Quintiles)</h4>
+              <p>VIP (102) &amp; Loyal (332) drive 74.3% revenue; 97 At-Risk ($83.1K profit)</p>
+            </div>
+            <div class="ai-metric">5 Cohorts<br/><span style="font-size:12px;font-weight:700;color:#475569;">793 Accts</span></div>
+          </div>
+
+          <div class="ai-module">
+            <div>
+              <h4>Churn Prediction (Random Forest vs. LogReg)</h4>
+              <p>Recency &gt; 365d target (no leakage); flags 116 High-Risk ($66.7K profit)</p>
+            </div>
+            <div class="ai-metric">0.8704 AUC<br/><span style="font-size:12px;font-weight:700;color:#475569;">80.8% Recall</span></div>
+          </div>
+
+          <div class="ai-module">
+            <div>
+              <h4>Market Basket Analysis (Apriori)</h4>
+              <p>Storage + Appliances → Binders (55.6% conf); 32 Sub-Cat + 20 SKU rules</p>
+            </div>
+            <div class="ai-metric">1.49x Lift<br/><span style="font-size:12px;font-weight:700;color:#475569;">52 Bundles</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top-bar bar-blue"></div>
+        <div class="card-hdr">
+          <div class="icon-box bg-blue-soft">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div>
+            <div class="card-sub">05 · Explicit Stack</div>
+            <div class="card-title">Technology Stack</div>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge">Python 3.12</span>
+          <span class="badge">Pandas</span>
+          <span class="badge">NumPy</span>
+          <span class="badge b-purple">scikit-learn</span>
+          <span class="badge b-purple">mlxtend</span>
+          <span class="badge b-cyan">SQLite 3.x</span>
+          <span class="badge b-cyan">SQL / DDL</span>
+          <span class="badge b-cyan">SQLAlchemy</span>
+          <span class="badge b-green">Power BI</span>
+          <span class="badge b-green">DAX</span>
+          <span class="badge">pytest</span>
+          <span class="badge">GitHub</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg>
+    </div>
+
+    <!-- COLUMN 4: DEPI TIMELINE + FUTURE IMPROVEMENTS -->
+    <div class="col">
+      <div class="card grow">
+        <div class="card-top-bar bar-green"></div>
+        <div class="card-hdr">
+          <div class="icon-box bg-green-soft">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="card-sub">06 · Delivery Cadence</div>
+            <div class="card-title">Development Timeline</div>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div>
+              <div class="tl-phase">Planning, Lit. Review &amp; Reqs</div>
+              <div class="tl-desc">Proposal, Risks, Stakeholders</div>
+            </div>
+            <span class="tl-date">16 Oct</span>
+          </div>
+          <div class="tl-item">
+            <div>
+              <div class="tl-phase">System Analysis &amp; Design</div>
+              <div class="tl-desc">Star Schema ERD, DFD, UML, BI</div>
+            </div>
+            <span class="tl-date">6 Nov</span>
+          </div>
+          <div class="tl-item">
+            <div>
+              <div class="tl-phase">Implementation &amp; BI</div>
+              <div class="tl-desc">ETL, SQLite DW, ML, Power BI</div>
+            </div>
+            <span class="tl-date">30 Nov</span>
+          </div>
+          <div class="tl-item">
+            <div>
+              <div class="tl-phase">Testing, Docs &amp; Defense</div>
+              <div class="tl-desc">Pytest QA, Slides, Infographic</div>
+            </div>
+            <span class="tl-date">4 Dec</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top-bar bar-orange"></div>
+        <div class="card-hdr">
+          <div class="icon-box bg-orange-soft">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div>
+            <div class="card-sub">07 · Phase 2</div>
+            <div class="card-title">Future Improvements</div>
+          </div>
+        </div>
+        <ul class="kw-list">
+          <li><span class="dot dot-orange"></span><span><span class="kw-strong">Automated CRM:</span> Trigger vouchers for 116 High-Risk accounts</span></li>
+          <li><span class="dot dot-orange"></span><span><span class="kw-strong">Cloud PostgreSQL:</span> Scheduled Airflow / CI-CD ETL runs</span></li>
+          <li><span class="dot dot-orange"></span><span><span class="kw-strong">Uplift &amp; Prophet:</span> Q4 demand &amp; voucher ROI optimization</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM BAR: PROJECT OUTCOMES -->
+  <footer class="outcomes-bar">
+    <div class="out-label">
+      <span class="small">Verified Deliverables</span>
+      <span class="big">Project Outcomes</span>
+    </div>
+    <div class="out-items">
+      <div class="out-chip"><span class="chk">✓</span> Working ETL &amp; ML Pipeline</div>
+      <div class="out-chip"><span class="chk">✓</span> SQLite Star Schema DW &amp; Views</div>
+      <div class="out-chip"><span class="chk">✓</span> 3-Page Power BI Dashboard</div>
+      <div class="out-chip"><span class="chk">✓</span> Automated QA Suite (8/8 Passed)</div>
+      <div class="out-chip"><span class="chk">✓</span> Full DEPI Docs &amp; Presentation</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

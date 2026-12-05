@@ -8,8 +8,9 @@ venv/
 .venv/
 env/
 
-# Jupyter Notebook
+# Jupyter Notebook & Testing Cache
 .ipynb_checkpoints/
+.pytest_cache/
 
 # SQLite Database (reproducible via notebooks/01_etl_pipeline.py)
 *.db
