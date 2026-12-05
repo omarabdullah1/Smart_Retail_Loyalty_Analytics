@@ -85,7 +85,8 @@ Smart_Retail_Loyalty_Analytics/
 │   ├── architecture.md                       # Technical architecture & full Mermaid Star Schema ERD
 │   ├── data_profile.md                       # Deep dataset inspection & date formatting analysis
 │   ├── bi_measures_guide.md                  # Power BI DAX & Tableau measures guide (3-page dashboard)
-│   └── Smart_Retail_Loyalty_Analytics_Full_Documentation.pdf # Unified DEPI Documentation PDF
+│   ├── Smart_Retail_Loyalty_Analytics_Full_Documentation.docx # Unified DEPI Documentation (Word)
+│   └── Smart_Retail_Loyalty_Analytics_Full_Documentation.pdf  # Unified DEPI Documentation (PDF)
 ├── presentation/
 │   ├── Smart_Retail_Loyalty_Analytics_Presentation.pptx      # 10-Slide Executive Deck
 │   └── Smart_Retail_Loyalty_Analytics_Presentation.pdf       # PDF Export of Executive Deck
@@ -197,7 +198,7 @@ SELECT * FROM vw_profitability_by_day_of_week ORDER BY Day_Index;
 
 ## Technical Documentation & DEPI Deliverables Index
 
-- **Unified Full Documentation (PDF):** [docs/Smart_Retail_Loyalty_Analytics_Full_Documentation.pdf](docs/Smart_Retail_Loyalty_Analytics_Full_Documentation.pdf)
+- **Unified Full Documentation (DOCX & PDF):** [docs/Smart_Retail_Loyalty_Analytics_Full_Documentation.docx](docs/Smart_Retail_Loyalty_Analytics_Full_Documentation.docx) | [PDF](docs/Smart_Retail_Loyalty_Analytics_Full_Documentation.pdf)
 - **Executive Presentation (PPTX & PDF):** [presentation/Smart_Retail_Loyalty_Analytics_Presentation.pptx](presentation/Smart_Retail_Loyalty_Analytics_Presentation.pptx) | [PDF](presentation/Smart_Retail_Loyalty_Analytics_Presentation.pdf)
 - **DEPI 16:9 Roadmap Infographic (2560×1440):** [infographic/Smart_Retail_Loyalty_Analytics_Infographic.png](infographic/Smart_Retail_Loyalty_Analytics_Infographic.png) | [PDF](infographic/Smart_Retail_Loyalty_Analytics_Infographic.pdf)
 - **DEPI Documentation Chapters:**
