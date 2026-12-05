@@ -15,7 +15,7 @@
 - **Project:** Smart Retail Loyalty & Profit Retention Analytics System
 - **Objective:** Design and deliver an end-to-end retail analytics engineering, machine learning, and business intelligence solution that tracks Gross-to-Net profit margins after loyalty discount erosion, segments customers via RFM scoring, predicts churn risk before revenue loss occurs, and surfaces high-lift cross-sell product bundles in an interactive 3-page executive command center.
 - **Description:** Retail organizations often fund loyalty discounts without measuring true net-profit return or early customer churn signals. Using 9,800 point-of-sale transaction line items (4,922 orders across 793 customers from 2015–2018), this system cleanses raw POS data, builds a 5-table Star Schema data warehouse (`Dim_Geography`, `Dim_Products`, `Dim_Customers`, `Fact_Orders`, `Fact_Loyalty_Transactions`) with a double-entry loyalty points ledger, executes RFM quintile clustering, trains and benchmarks Logistic Regression vs. Random Forest churn classifiers (achieving `0.8704` ROC-AUC), mines 52 Apriori cross-sell bundles (`mlxtend`), and serves insights through SQL analytical views and a 3-page Power BI dashboard.
-- **Tools & Design:** Star Schema Dimensional Modeling (Kimball methodology), Mermaid ERD/DFD/UML Architecture Diagrams, Python Modular ETL & ML Pipelines, Cross-Engine SQL DDL & KPI Views, Microsoft Power BI (`.pbix` & Git-friendly `.pbip`/PBIR semantic model), Automated QA Verification (`pytest`).
+- **Tools & Design:** Star Schema Dimensional Modeling (Kimball methodology), Mermaid ERD/DFD/UML Architecture Diagrams, Python Modular ETL & ML Pipelines, Cross-Engine SQL DDL & KPI Views, Microsoft Power BI (`.pbix` & Git-friendly `.pbip`/PBIR semantic model).
 - **Technologies to Use:** Python 3.12, Pandas, NumPy, Scikit-Learn, MLxtend (Apriori), SQLite 3.x (PostgreSQL 12+ compatible DDL), SQLAlchemy, Microsoft Power BI (DAX), Git & GitHub.
 
 ### Team Members & Responsibilities
@@ -31,7 +31,7 @@
 | **Week 1** | Raw data profiling (`superstore_sales.csv`), anomaly identification (date formatting `DD/MM/YYYY`, Burlington VT missing ZIP, duplicate SKU names), Project Proposal, and Star Schema design. | `docs/data_profile.md`, `sql/schema.sql`, Project Proposal & Planning docs |
 | **Week 2** | Implement modular Python ETL (`01_etl_pipeline.py`), double-entry loyalty ledger simulation (`EARN`/`REDEEM`), SQLite data warehouse build (`retail_loyalty.db`), and production SQL KPI views (`kpi_queries.sql`). | `notebooks/01_etl_pipeline.py`, `sql/kpi_queries.sql`, `data/processed/*.csv` |
 | **Week 3** | Conduct EDA, build 5-tier RFM segmentation (`02_eda_and_rfm.py`), train & evaluate Logistic Regression & Random Forest churn models, and run Apriori Market Basket Analysis (`03_churn_and_mba.py`). | `notebooks/02_eda_and_rfm.py`, `notebooks/03_churn_and_mba.py`, `dim_customers_rfm.csv`, `product_bundles.csv` |
-| **Week 4** | Build 3-page Power BI Command Center (`.pbix` & `.pbip`), write DAX measures guide, execute automated `pytest` verification suite, finalize full DEPI documentation, presentation deck, and 16:9 DEPI infographic, and push to GitHub. | `powerbi/`, `tests/`, `docs/`, `presentation/`, `infographic/` |
+| **Week 4** | Build 3-page Power BI Command Center (`.pbix` & `.pbip`), write DAX measures guide, run SQL & financial checksum QA verification, finalize full DEPI documentation, presentation deck, and 16:9 DEPI infographic, and push to GitHub. | `powerbi/`, `docs/`, `presentation/`, `infographic/` |
 
 ---
 
@@ -46,7 +46,7 @@ Aligned with the official **DEPI** schedule:
 | **Requirements Gathering** | **16 Oct 2026** | Completed | Stakeholder Matrix, User Stories, Functional & Non-Functional Reqs |
 | **System Analysis & Design** | **6 Nov 2026** | Completed | ERD, DFD (L0/L1), Use Case, Sequence, Activity, State, Class, Wireframes |
 | **Implementation (Source Code & Execution)** | **30 Nov 2026** | Completed | ETL, EDA/RFM, Churn/MBA Scripts, SQL DW, 3-Page Power BI Report |
-| **Final Presentation & Testing & Reports** | **4 Dec 2026** | Completed | Automated QA Suite, Bug Reports, User Manual, PPTX/PDF, 16:9 Infographic |
+| **Final Presentation & Testing & Reports** | **4 Dec 2026** | Completed | QA Verification & Bug Reports, User Manual, PPTX/PDF, 16:9 Infographic |
 
 ```mermaid
 gantt
@@ -69,7 +69,7 @@ gantt
     Power BI 3-Page Command Center    :done, p5c, 2026-11-22, 2026-11-30
 
     section Phase 6-7: QA & Final Delivery
-    Automated Testing & QA Reports    :done, p6, 2026-11-28, 2026-12-03
+    QA Verification & Bug Reports     :done, p6, 2026-11-28, 2026-12-03
     Full Docs, PPTX & DEPI Infographic:done, p7, 2026-12-01, 2026-12-04
 ```
 
@@ -88,7 +88,7 @@ gantt
 | **RSK-03** | **Missing Geographic Postal Codes:** 11 orders in Burlington, VT have null `Postal_Code`, breaking surrogate key joins. | Medium | Medium | Imputed missing Burlington, VT values to `'05401'` and zero-padded all ZIP codes to 5-character `VARCHAR(10)` strings. |
 | **RSK-04** | **ML Target Leakage in Churn Model:** Using `Recency_Days` or `Last_Order_Date` as input features when churn label is defined as `Recency_Days > 365`. | High | Critical | Explicitly excluded `Recency_Days` and `Last_Order_Date` from model features (`X`); trained strictly on behavioral frequency, spend, margin, tenure, inter-order cadence, and loyalty discounts. |
 | **RSK-05** | **Loyalty Discount Margin Erosion:** Uncapped voucher redemptions could wipe out gross margins on low-margin sub-categories (e.g., Tables at 26% margin). | Medium | High | Enforced capped redemption rules (min 200 pts balance, min `$25` order, max 20% order cap, max 500 pts / `$25` voucher per order), preserving `37.36%` blended net margin. |
-| **RSK-06** | **Single-Contributor Bus Factor:** Solo project delivery risks schedule slippage across 7 documentation and technical phases. | Medium | Medium | Modularized pipeline into 3 independent sequential scripts + automated `pytest` regression tests + Git-friendly `.pbip` tracking. |
+| **RSK-06** | **Single-Contributor Bus Factor:** Solo project delivery risks schedule slippage across 7 documentation and technical phases. | Medium | Medium | Modularized pipeline into 3 independent sequential scripts + built-in SQL financial checksum verification + Git-friendly `.pbip` tracking. |
 
 ---
 

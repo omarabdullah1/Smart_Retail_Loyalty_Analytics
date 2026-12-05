@@ -52,7 +52,7 @@ Based on technical self-assessment of the current system architecture, the follo
 2. **PostgreSQL & Scheduled Orchestration:** Migrate `data/retail_loyalty.db` using the existing PostgreSQL-compatible `sql/schema.sql` to a cloud PostgreSQL instance with scheduled orchestration (e.g., Apache Airflow or GitHub Actions cron) for daily incremental POS ingestion.
 3. **Time-Series Revenue & Liability Forecasting:** Add Prophet or SARIMAX forecasting modules to predict Q4 holiday inventory peaks and future loyalty points redemption liabilities.
 4. **Uplift Modeling for Voucher Optimization:** Move from churn propensity to uplift modeling (identifying persuadable customers vs. "sure things") to reduce unnecessary loyalty discount cost on VIP orders.
-5. **CI/CD Quality Gates:** Wire the `tests/` suite into GitHub Actions so every commit automatically validates ETL integrity, financial checksums, and ML metrics.
+5. **CI/CD Quality Gates:** Wire pipeline checksums into GitHub Actions so every commit automatically validates ETL integrity, financial balances, and ML metrics.
 
 ---
 
@@ -62,5 +62,5 @@ Based on technical self-assessment of the current system architecture, the follo
 | :--- | :--- | :--- |
 | **Documentation** | ___ % | [docs/01_project_planning_and_management.md](01_project_planning_and_management.md), [docs/02_literature_review_and_evaluation.md](02_literature_review_and_evaluation.md), [docs/03_requirements_gathering.md](03_requirements_gathering.md), [docs/04_system_analysis_and_design.md](04_system_analysis_and_design.md), [docs/06_user_manual.md](06_user_manual.md), [docs/architecture.md](architecture.md), [docs/data_profile.md](data_profile.md), [docs/bi_measures_guide.md](bi_measures_guide.md) |
 | **Implementation** | ___ % | [notebooks/01_etl_pipeline.py](../notebooks/01_etl_pipeline.py), [notebooks/02_eda_and_rfm.py](../notebooks/02_eda_and_rfm.py), [notebooks/03_churn_and_mba.py](../notebooks/03_churn_and_mba.py), [sql/schema.sql](../sql/schema.sql), [sql/kpi_queries.sql](../sql/kpi_queries.sql), [powerbi/Smart Retail Loyalty Analytics.pbix](../powerbi/Smart%20Retail%20Loyalty%20Analytics.pbix) |
-| **Testing & QA** | ___ % | [tests/test_pipeline_and_warehouse.py](../tests/test_pipeline_and_warehouse.py), [docs/05_testing_and_qa.md](05_testing_and_qa.md) |
+| **Testing & QA** | ___ % | [docs/05_testing_and_qa.md](05_testing_and_qa.md) |
 | **Presentation & Infographic** | ___ % | `presentation/Smart_Retail_Loyalty_Analytics_Presentation.pptx` (& `.pdf`), `infographic/Smart_Retail_Loyalty_Analytics_Infographic.png` (2560×1440 DEPI template) |

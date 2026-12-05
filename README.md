@@ -80,14 +80,12 @@ Smart_Retail_Loyalty_Analytics/
 │   ├── 02_literature_review_and_evaluation.md# Benchmarks, Lecturer Review Template & Roadmap
 │   ├── 03_requirements_gathering.md          # Stakeholders, User Stories, Functional & Non-Functional Reqs
 │   ├── 04_system_analysis_and_design.md      # Use Case, DFD (L0/L1), Sequence, Activity, State, Class & Wireframes
-│   ├── 05_testing_and_qa.md                  # Test Plan, 8 Test Cases, Pytest Log & Bug Reports
+│   ├── 05_testing_and_qa.md                  # Test Plan, 8 Test Cases & Bug Reports
 │   ├── 06_user_manual.md                     # Step-by-step Operator & Power BI User Guide
 │   ├── architecture.md                       # Technical architecture & full Mermaid Star Schema ERD
 │   ├── data_profile.md                       # Deep dataset inspection & date formatting analysis
 │   ├── bi_measures_guide.md                  # Power BI DAX & Tableau measures guide (3-page dashboard)
 │   └── Smart_Retail_Loyalty_Analytics_Full_Documentation.pdf # Unified DEPI Documentation PDF
-├── tests/
-│   └── test_pipeline_and_warehouse.py        # Automated pytest verification suite (8 checks)
 ├── presentation/
 │   ├── Smart_Retail_Loyalty_Analytics_Presentation.pptx      # 10-Slide Executive Deck
 │   └── Smart_Retail_Loyalty_Analytics_Presentation.pdf       # PDF Export of Executive Deck
@@ -96,7 +94,7 @@ Smart_Retail_Loyalty_Analytics/
 │   ├── Smart_Retail_Loyalty_Analytics_Infographic.pdf        # Single-Slide PDF Export
 │   └── Smart_Retail_Loyalty_Analytics_Infographic.html       # Source Layout Template
 ├── .gitignore                                # Environment, database, and payload exclusions
-├── requirements.txt                          # Core analytics & QA dependencies
+├── requirements.txt                          # Core analytics dependencies
 └── README.md                                 # Project documentation
 ```
 
@@ -207,7 +205,7 @@ SELECT * FROM vw_profitability_by_day_of_week ORDER BY Day_Index;
   - [02. Literature Review & Lecturer Evaluation Template](docs/02_literature_review_and_evaluation.md)
   - [03. Requirements Gathering (Stakeholders, User Stories, FR/NFR)](docs/03_requirements_gathering.md)
   - [04. System Analysis & Design (UML, DFD L0/L1, Wireframes, Deployment)](docs/04_system_analysis_and_design.md)
-  - [05. Testing & Quality Assurance (Test Cases, Pytest Log, Bug Reports)](docs/05_testing_and_qa.md)
+  - [05. Testing & Quality Assurance (Test Cases & Bug Reports)](docs/05_testing_and_qa.md)
   - [06. User & Operator Manual](docs/06_user_manual.md)
 - **Technical Specs & SQL:**
   - Detailed Star Schema ERD & Architecture: [docs/architecture.md](docs/architecture.md)
@@ -215,4 +213,3 @@ SELECT * FROM vw_profitability_by_day_of_week ORDER BY Day_Index;
   - Source Data Inspection & Date Profiling: [docs/data_profile.md](docs/data_profile.md)
   - Star Schema SQL DDL: [sql/schema.sql](sql/schema.sql)
   - Production KPI Views: [sql/kpi_queries.sql](sql/kpi_queries.sql)
-  - Automated QA Suite: [tests/test_pipeline_and_warehouse.py](tests/test_pipeline_and_warehouse.py) (`pytest -v`)

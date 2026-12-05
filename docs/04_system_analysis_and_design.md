@@ -286,7 +286,7 @@ classDiagram
   - *Analytics & ML Backend:* Python 3.12, Pandas, NumPy, Scikit-Learn, MLxtend, SQLAlchemy
   - *Relational Data Warehouse:* SQLite 3.x (`data/retail_loyalty.db`, PostgreSQL 12+ compatible DDL)
   - *BI & Presentation Layer:* Microsoft Power BI Desktop (`.pbix` + `.pbip`/TMDL source control)
-  - *Version Control & QA:* Git, GitHub, Pytest
+  - *Version Control & BI:* Git, GitHub, Power BI Desktop
 - **Deployment Diagram:**
 
 ```mermaid
@@ -308,4 +308,4 @@ flowchart LR
     LocalNode <-->|"git push / pull"| GH
 ```
 
-- **API & Deployment Strategy Note:** This project is an offline/batch analytics engineering and BI system (no web/REST API server is exposed; insights are served via SQL views, structured CSV tables, and Power BI). Automated validation runs via `pytest` prior to Git push.
+- **API & Deployment Strategy Note:** This project is an offline/batch analytics engineering and BI system (no web/REST API server is exposed; insights are served via SQL views, structured CSV tables, and Power BI). Data and financial integrity are validated via built-in ETL checksums and SQL audit views.

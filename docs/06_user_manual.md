@@ -88,16 +88,7 @@ Or open `data/retail_loyalty.db` in DBeaver and execute `sql/kpi_queries.sql` to
 
 ---
 
-## 6.6 Running Automated QA Tests
-
-Verify data quality, Star Schema integrity, financial checksums, and ML/MBA outputs at any time:
-```bash
-pytest -v
-```
-
----
-
-## 6.7 Troubleshooting
+## 6.6 Troubleshooting
 
 | Issue | Likely Cause | Resolution |
 | :--- | :--- | :--- |

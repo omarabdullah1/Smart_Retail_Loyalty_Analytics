@@ -14,7 +14,7 @@
 | **Executive Leadership (CFO / CCO)** | Financial & Commercial Decision Makers | Visibility into true bottom-line net profit after loyalty discounts, regional margin erosion, and repeat revenue ROI. | **Page 1 (Executive Profit Overview):** `$2.26M` sales → `$844.9k` net profit (`37.36%`), discount cost (`2.05%`), regional & category margins. |
 | **CRM & Retention Operations** | Customer Lifecycle & Loyalty Managers | Identify high-value customers silently slipping into churn before they disappear; track active loyalty points liability. | **Page 2 (Customer Loyalty & RFM)** & **Page 3 (Churn Watchlist):** 5 RFM segments, `116` High-Risk accounts (`$66.7k` profit at risk), points ledger balance (`2.04M pts`). |
 | **Merchandising & Category Planners** | Inventory & Bundle Strategists | Increase average order value (`$459.48` baseline) via data-backed cross-sell bundles rather than blind discounting. | **Page 3 (Cross-Sell Bundles):** `52` Apriori & SKU bundles ranked by Lift (up to `1.49x` for `Storage + Appliances → Binders`). |
-| **Data Analyst / Analytics Engineer** | System Maintainer (`Malak Aly`) | Clean, reproducible Star Schema warehouse free of date parsing errors, null ZIPs, and duplicate SKU keys. | Modular 3-stage Python pipeline (`01` → `02` → `03`), SQLite DW, cross-engine SQL DDL/views, automated `pytest` checks. |
+| **Data Analyst / Analytics Engineer** | System Maintainer (`Malak Aly`) | Clean, reproducible Star Schema warehouse free of date parsing errors, null ZIPs, and duplicate SKU keys. | Modular 3-stage Python pipeline (`01` → `02` → `03`), SQLite DW, cross-engine SQL DDL/views, built-in checksum verification. |
 | **DEPI Evaluator / Lecturer** | Academic & Industry Reviewer (`Waleed`) | Complete traceability from requirements and architecture to verified code, tests, documentation, slides, and infographic. | Full DEPI documentation package, reproducible codebase, presentation deck, and 16:9 DEPI roadmap infographic. |
 
 ---
@@ -51,7 +51,7 @@
 
 | Req ID | Quality Attribute | Criterion / Target | Verification Method |
 | :--- | :--- | :--- | :--- |
-| **NFR-01** | **Data Integrity & Accuracy** | Exact financial reconciliation (`SUM(Sales) - SUM(COGS) - SUM(Loyalty_Discount_Cost) == SUM(Net_Profit)`) and ledger balance equality (`SUM(Points) == Current_Points_Balance`). | Automated `pytest` checksum assertions (`tests/`) |
+| **NFR-01** | **Data Integrity & Accuracy** | Exact financial reconciliation (`SUM(Sales) - SUM(COGS) - SUM(Loyalty_Discount_Cost) == SUM(Net_Profit)`) and ledger balance equality (`SUM(Points) == Current_Points_Balance`). | ETL financial checksum & SQL audit queries |
 | **NFR-02** | **Performance** | Full 3-stage pipeline rebuild completes in `< 30 seconds` on standard developer hardware; indexed SQL views execute in `< 100 ms`. | Pipeline execution timing & B-Tree indexes (`schema.sql`) |
 | **NFR-03** | **Reproducibility** | Deterministic ML outcomes (`random_state=42`), pinned dependency list (`requirements.txt`), and clean rebuild from `data/raw/superstore_sales.csv`. | Re-running `01` → `02` → `03` produces identical DB/CSV outputs |
 | **NFR-04** | **Portability** | Cross-engine SQL DDL compatible with both **SQLite 3.x** and **PostgreSQL 12+**; Power BI tracked in Git-friendly **PBIP/TMDL** text format alongside `.pbix`. | `sql/schema.sql`, `powerbi/PROJ file.pbip` |
